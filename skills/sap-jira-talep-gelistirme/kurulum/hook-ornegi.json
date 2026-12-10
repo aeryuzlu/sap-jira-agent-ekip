@@ -1,0 +1,22 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "PowerShell|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh",
+            "args": [
+              "-NoProfile",
+              "-File",
+              "<KULLANICI_KLASORU>\\.claude\\skills\\sap-jira-talep-gelistirme\\scripts\\gate_hook.ps1"
+            ],
+            "timeout": 15,
+            "statusMessage": "SAP onay kapısı kontrolü"
+          }
+        ]
+      }
+    ]
+  }
+}

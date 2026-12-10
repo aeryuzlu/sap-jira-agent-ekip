@@ -1,0 +1,13 @@
+# Talep verisi (sap-jira-work) bu depoya girmez
+/sap-jira-work/
+# Gizli bilgi ve gecici dosyalar
+*.key
+*.pem
+.env*
+*token*
+*credential*
+*.log
+*.xlsx
+*.xls
+*.msg
+*.eml

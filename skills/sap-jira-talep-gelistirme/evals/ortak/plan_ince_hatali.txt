@@ -1,0 +1,20 @@
+@@LINES 34
+@@EXPECT 31 ENDLOOP.
+@@EXPECT 30 ENDIF.
+@@EXPECT 24 INTO TABLE @DATA(lt_marm_ana).
+@@EXPECT 21 SELECT matnr, meinh, hoehe, laeng, breit, meabm
+@@INSERT 31
+        " EVAL-1 kutu brut/net agirlik
+        <fs_ana>-brgew_cs = ls_cs-brgew.
+        IF ls_cs-umrez <> 0.
+          <fs_ana>-ntgew_cs = ls_cs-ntgew * ls_cs-umren / ls_cs-umrez.
+        ENDIF.
+@@END
+@@REPLACE 21 25
+      SELECT marm~matnr, marm~meinh, marm~hoehe, marm~laeng, marm~breit, marm~meabm,
+             marm~brgew, mara~ntgew, marm~umrez, marm~umren
+        FROM marm INNER JOIN mara ON mara~matnr = marm~matnr
+        WHERE marm~matnr IN @s_matnr
+          AND marm~meinh = 'CS'
+        INTO TABLE @DATA(lt_marm_ana).
+@@END

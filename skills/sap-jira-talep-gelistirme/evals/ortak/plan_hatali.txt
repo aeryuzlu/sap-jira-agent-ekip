@@ -1,0 +1,19 @@
+@@LINES 34
+@@EXPECT 21 SELECT matnr, meinh, hoehe, laeng, breit, meabm
+@@EXPECT 24 INTO TABLE @DATA(lt_marm_ana).
+@@EXPECT 29 <fs_ana>-hoehe_cs = ls_cs-hoehe.
+@@EXPECT 30 ENDLOOP.
+@@REPLACE 21 24
+      SELECT marm~matnr, marm~meinh, hoehe, laeng, breit, meabm,
+             brgew, mara~ntgew, marm~umrez, marm~umren
+        FROM marm INNER JOIN mara ON mara~matnr = marm~matnr
+        WHERE marm~matnr IN @s_matnr
+        INTO TABLE @DATA(lt_marm_ana).
+@@END
+@@INSERT 30
+          * EVAL-1 kutu brut/net agirlik
+          ASSIGN COMPONENT 'BRGEW_CS' OF STRUCTURE <fs_ana> TO FIELD-SYMBOL(<fs_out>).
+          <fs_out> = ls_cs-brgew.
+          <fs_ana>-ntgew_cs = ls_cs-ntgew * ls_cs-umrez / ls_cs-umren.
+          SELECT SINGLE maktx FROM makt WHERE matnr = @<fs_ana>-matnr AND spras = @sy-langu INTO @DATA(lv_maktx).
+@@END
